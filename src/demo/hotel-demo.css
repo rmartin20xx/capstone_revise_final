@@ -69,7 +69,7 @@ body { margin: 0; }
 .hotel-demo .hotel-booking-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(1.2rem, 6vw, 5rem); }
 .hotel-demo .hotel-booking-grid > div p { max-width: 38ch; }
 .hotel-demo .hotel-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95rem; }
-.hotel-demo .hotel-form label { display: grid; gap: .3rem; font-weight: 650; }
+.hotel-demo .hotel-field { display: grid; gap: .3rem; font-weight: 650; }
 .hotel-demo .hotel-form input, .hotel-demo .hotel-form select { width: 100%; min-width: 0; padding: .6rem; min-height: 46px; background: white; color: var(--hotel-ink); border: 1px solid #b9c9bf; border-radius: .4rem; font: inherit; }
 .hotel-demo .hotel-total, .hotel-demo .hotel-form button, .hotel-demo .hotel-confirmation { grid-column: 1 / -1; }
 .hotel-demo .hotel-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; padding: .75rem 0; border-top: 1px solid #649182; }

@@ -93,14 +93,14 @@ export default function HotelDemo() {
               <p>Portfolio demo with sample rates. Submitting the form shows a simulated confirmation.</p>
             </div>
             <form className="hotel-form" onSubmit={submit} onChange={() => setConfirmation(null)}>
-              <label>Room <select value={roomId} onChange={(event) => chooseRoom(event.target.value)}>
+              <div className="hotel-field"><label htmlFor="demo-room">Room</label><select id="demo-room" value={roomId} onChange={(event) => chooseRoom(event.target.value)}>
                 {rooms.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}
-              </select></label>
-              <label>Guests <select value={guests} onChange={(event) => setGuests(Number(event.target.value))}>
+              </select></div>
+              <div className="hotel-field"><label htmlFor="demo-guests">Guests</label><select id="demo-guests" value={guests} onChange={(event) => setGuests(Number(event.target.value))}>
                 {Array.from({ length: room.guests }, (_, index) => <option key={index + 1}>{index + 1}</option>)}
-              </select></label>
-              <label>Check-in <input type="date" value={arrival} min={today} required onChange={(event) => updateArrival(event.target.value)} /></label>
-              <label>Check-out <input type="date" value={departure} min={nextDay(arrival || today)} required onChange={(event) => setDeparture(event.target.value)} /></label>
+              </select></div>
+              <div className="hotel-field"><label htmlFor="demo-arrival">Check-in</label><input id="demo-arrival" type="date" value={arrival} min={today} required onChange={(event) => updateArrival(event.target.value)} /></div>
+              <div className="hotel-field"><label htmlFor="demo-departure">Check-out</label><input id="demo-departure" type="date" value={departure} min={nextDay(arrival || today)} required onChange={(event) => setDeparture(event.target.value)} /></div>
               <div className="hotel-total" aria-live="polite">
                 <span>{nights} {nights === 1 ? "night" : "nights"} × {peso.format(room.rate)}</span>
                 <strong>{peso.format(nights * room.rate)}</strong>
