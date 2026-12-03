@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { apiUrl } from "../../api";
 import RoomDropdown from "./roomtype_dropdown";
 
 import "./css/bookingform.css"; // Import the CSS file for styling
@@ -10,30 +11,21 @@ const BookingForm = () => {
   const [email, setEmail] = useState("");
   const [checkIn, setCheckIn] = useState("");
   const [checkOut, setCheckOut] = useState("");
-  const [totalPrice, setTotalPrice] = useState("");
   const [address, setAddress] = useState("");
-  const [selectedRoomTypeId, setSelectedRoomTypeId] = useState(null); // State for storing the selected room type ID
+  const [room, setRoom] = useState(null);
+  const [validationError, setValidationError] = useState("");
 
-  const handleRoomSelect = (room) => {
-    setSelectedRoomTypeId(room.roomTypeId); // Set the selected room type ID
-    setTotalPrice(room.price);
-    console.log("Selected Room:", room.roomTypeId);
-    console.log("Selected Room:", room.price);
-  };
-
-  const computeTotalDays = (checkInDate, checkOutDate) => {
-    const startDate = new Date(checkInDate);
-    const endDate = new Date(checkOutDate);
-    const timeDiff = Math.abs(endDate.getTime() - startDate.getTime());
-    const totalDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
-    return totalDays;
-  };
+  const totalDays = (Date.parse(checkOut) - Date.parse(checkIn)) / 86400000;
+  const computedTotalPrice = room && totalDays > 0 ? totalDays * room.price : null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const totalDays = computeTotalDays(checkIn, checkOut);
-    const computedTotalPrice = totalDays * totalPrice;
+    if (computedTotalPrice === null) {
+      setValidationError("Select a room type and a check-out date after check-in.");
+      return;
+    }
+    setValidationError("");
 
     const bookingData = {
       customer_name: customerName,
@@ -43,7 +35,7 @@ const BookingForm = () => {
       check_in: checkIn,
       check_out: checkOut,
       total_price: computedTotalPrice,
-      room_type_id: selectedRoomTypeId,
+      room_type_id: room.roomTypeId,
     };
 
     const totalPriceFormatted = computedTotalPrice.toFixed(2);
@@ -54,7 +46,7 @@ const BookingForm = () => {
     if (window.confirm(confirmMessage)) {
       axios
         .post(
-          "http://localhost:80/hotel_resort_final/api/save_booking.php",
+          apiUrl("save_booking.php"),
           bookingData
         )
         .then((response) => {
@@ -73,7 +65,8 @@ const BookingForm = () => {
   return (
     <form onSubmit={handleSubmit} className="booking-form">
       <h2>Booking Form</h2>
-      <RoomDropdown onRoomSelect={handleRoomSelect} />
+      <RoomDropdown onRoomSelect={setRoom} />
+      {validationError && <p role="alert">{validationError}</p>}
       <label className="form-label">
         Customer Name:
         <input
@@ -131,8 +124,8 @@ const BookingForm = () => {
         <input
           type="number"
           step="0.01"
-          value={totalPrice}
-          onChange={(e) => setTotalPrice(parseFloat(e.target.value))}
+          value={computedTotalPrice?.toFixed(2) ?? ""}
+          readOnly
           className="form-input"
         />
       </label>
@@ -146,7 +139,7 @@ const BookingForm = () => {
           className="form-input"
         />
       </label>
-      <button type="submit" className="submit-btn">Submit</button>
+      <button type="submit" className="submit-btn" disabled={!room}>Submit</button>
     </form>
   );
 };

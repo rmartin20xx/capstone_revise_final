@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl } from "../../api";
 import axios from 'axios';
 import '../admin/css/login.css';
 
@@ -21,7 +22,7 @@ const Login = () => {
     try {
       // Make a POST request to the PHP API endpoint using Axios
       const response = await axios.post(
-        'http://localhost/hotel_resort_final/api/user_login.php',
+        apiUrl("user_login.php"),
         {
           username: username,
           password: password,

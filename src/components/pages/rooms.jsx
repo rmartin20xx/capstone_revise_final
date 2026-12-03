@@ -1,30 +1,18 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React from "react";
+import useRoomTypes from "../Rooms/useRoomTypes";
 import { Link } from "react-router-dom";
 import "../Rooms/css/rooms.css";
 
 
 const Rooms = () => {
-  const [roomTypes, setRoomTypes] = useState([]);
-
-  useEffect(() => {
-    fetchRoomTypes();
-  }, []);
-
-  const fetchRoomTypes = () => {
-    axios
-      .get("http://localhost:80/hotel_resort_final/api/fetch_room.php")
-      .then((response) => {
-        setRoomTypes(response.data);
-      })
-      .catch((error) => {
-        console.error(error);
-      });
-  };
+  const { roomTypes, loading, error } = useRoomTypes();
 
   return (
     <div>
       <h1>Rooms Available</h1>
+      {loading && <p role="status">Loading room types…</p>}
+      {error && <p role="alert">{error}</p>}
+      {!loading && !error && !roomTypes.length && <p>No room types available.</p>}
       {roomTypes.map((roomType) => (
         <React.Fragment key={roomType.roomTypeId}>
           <div className="card">

@@ -1,43 +1,34 @@
-// RoomDropdown.jsx
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
+import React from "react";
+import useRoomTypes from "../Rooms/useRoomTypes";
 
-const RoomDropdown = ({ onRoomSelect }) => {
-  const [roomTypes, setRoomTypes] = useState([]);
-
-  useEffect(() => {
-    fetchRoomTypes();
-  }, []);
-
-  const fetchRoomTypes = () => {
-    const url = 'http://localhost:80/hotel_resort_final/api/fetch_room.php'; // Replace "your_port" with the appropriate port number
-    axios
-      .get(url)
-      .then(response => {
-        setRoomTypes(response.data);
-      })
-      .catch(error => {
-        console.error('Error:', error);
-        setRoomTypes([]); // Set an empty array in case of an error
-      });
-  };
-
-  const handleRoomSelect = e => {
-    const selectedRoom = roomTypes.find(
-      roomType => roomType.roomTypeId === e.target.value
-    );
-    onRoomSelect(selectedRoom);
-  };
+export default function RoomDropdown({ onRoomSelect }) {
+  const { roomTypes, loading, error } = useRoomTypes();
 
   return (
-<select onChange={handleRoomSelect}>
-  {roomTypes.map((roomType) => (
-    <option key={roomType.roomTypeId} value={roomType.roomTypeId}>
-      {roomType.roomType} - ₱{roomType.price.toFixed(2)}
-    </option>
-  ))}
-</select>
+    <label className="form-label">
+      Room type
+      <select
+        className="form-input"
+        defaultValue=""
+        disabled={!roomTypes.length}
+        required
+        onChange={(event) => {
+          const room = roomTypes.find(
+            (roomType) => String(roomType.roomTypeId) === event.target.value
+          );
+          onRoomSelect(room);
+        }}
+      >
+        <option value="" disabled>Select a room type</option>
+        {roomTypes.map((roomType) => (
+          <option key={roomType.roomTypeId} value={roomType.roomTypeId}>
+            {roomType.roomType} - ₱{roomType.price.toFixed(2)}
+          </option>
+        ))}
+      </select>
+      {loading && <span role="status">Loading room types…</span>}
+      {error && <span role="alert">{error}</span>}
+      {!loading && !error && !roomTypes.length && <span>No room types available.</span>}
+    </label>
   );
-};
-
-export default RoomDropdown;
+}

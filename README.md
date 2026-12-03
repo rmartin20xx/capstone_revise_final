@@ -2,6 +2,18 @@
 
 A React capstone project with front-end code in `src/` and an `api/` directory. Run `npm ci` from the project root to install the locked dependencies, then use the commands below.
 
+## Local development
+
+Run `npm ci`, then `npm start` to open the React frontend at `http://localhost:3000`.
+
+The Home page works without the backend. The Rooms and Booking pages fetch inventory from the PHP API in `api/`, which requires PHP with MySQLi and a MySQL database. Serve the API at `http://localhost/hotel_resort_final/api` for the default development setup. Set `REACT_APP_API_BASE_URL` in an ignored `.env.local` file if your API is at a different path, then restart React.
+
+Production builds default to `/api`. A deployment that serves React and PHP from different origins also requires matching CORS settings on the PHP host. Configure SPA routing so requests for `/rooms` and `/booking` serve the React entry point.
+
+The source tree has a legacy PHP admin area and SQL/CSV exports in `public/php/`. Create React App copies that directory into `build/`. Exclude it from any static website upload and use a separate, sanitized development database for backend testing.
+
+Run `CI=true npm test -- --watchAll=false --runInBand` to check the frontend with mocked API responses. A live PHP/MySQL setup is needed to verify saving bookings.
+
 ## Development with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
