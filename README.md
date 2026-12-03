@@ -2,6 +2,21 @@
 
 A React capstone project with front-end code in `src/` and an `api/` directory. Run `npm ci` from the project root to install the locked dependencies, then use the commands below.
 
+## Portfolio demo
+
+**[Open Tawi-Tawi Haven Hotel](https://rovm.netlify.app/apps/tawi-tawi-haven/)**
+
+The frontend demo has three sample rooms, guest limits, check-in and check-out validation, live nightly pricing in Philippine pesos, and a simulated confirmation. It runs in the browser and requests no personal information. Refreshing resets the form.
+
+### Build and publish
+
+```sh
+npm ci
+npm run build:demo
+```
+
+Serve `demo-dist/` with a static web server to preview the result. The build includes only the demo page, compiled frontend assets, and demo images. Publish the contents of `demo-dist/` into `apps/tawi-tawi-haven/` in the [portfolio repository](https://github.com/rmartin20xx/richard-oliver-martin-portfolio). The demo uses relative assets and in-page anchors, so it can run under that path without a rewrite rule. The PHP-backed application remains available through the standard development commands below.
+
 ## Local development
 
 Run `npm ci`, then `npm start` to open the React frontend at `http://localhost:3000`.
